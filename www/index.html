@@ -2,187 +2,216 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#111020">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#101526">
 <title>تحدّي العقل</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#111020;color:white;font-family:Arial,sans-serif;min-height:100vh}
-header{text-align:center;padding:25px 10px}
-.logo{font-size:55px}
-h1{color:#e9c879;font-size:30px;margin:8px}
-.sub{color:#aaa;font-size:14px}
-main{max-width:520px;margin:auto;padding:12px}
-.stats{display:flex;gap:9px}
-.stat{flex:1;background:#211e35;padding:15px 5px;border-radius:15px;text-align:center}
-.stat b{display:block;color:#e9c879;font-size:23px;margin-bottom:6px}
-.stat span{font-size:12px;color:#aaa}
-.card{background:linear-gradient(140deg,#292440,#1b192e);border:1px solid #493b65;border-radius:20px;padding:20px;margin:16px 0}
-button{font-family:inherit;cursor:pointer}
-.play{width:100%;padding:17px;background:linear-gradient(110deg,#9862e4,#5935a5);border:0;border-radius:14px;color:white;font-size:19px;font-weight:bold}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.cat{background:#211e35;border:1px solid #41365e;border-radius:15px;color:white;padding:20px 5px;font-size:15px}
-.cat strong{display:block;font-size:30px;margin-bottom:8px}
-#game,#result{display:none}
-.top{display:flex;justify-content:space-between;color:#e9c879}
-.bar{height:8px;background:#39314e;border-radius:10px;margin:18px 0}
-#progress{height:100%;background:#c69aef;width:0;border-radius:10px}
-.question{text-align:center;font-size:23px;line-height:1.8;min-height:110px;margin:25px 0}
-.answers{display:grid;gap:11px}
-.answer{background:#302a49;border:1px solid #594b77;color:white;padding:16px;border-radius:13px;font-size:17px}
-.answer:disabled{opacity:1}
-.correct{background:#176b49!important}
-.wrong{background:#792d42!important}
-#feedback{text-align:center;min-height:35px;margin:15px 0;color:#e9c879}
-.small{background:#302a49;color:#e9c879;border:1px solid #594b77;padding:12px 18px;border-radius:12px}
-.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-footer{text-align:center;color:#777;font-size:12px;padding:25px}
+:root{--bg:#101526;--panel:#1b2540;--gold:#f4c66a;--mint:#66dfc0;--white:#f5f6fc;--muted:#9daac4}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#34466b 0,#101526 48%);color:var(--white);font-family:Arial,sans-serif;min-height:100vh;padding:16px 14px 35px}
+button{font-family:inherit;cursor:pointer;border:0}
+.app{max-width:520px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 2px 20px}
+.logo{font-size:23px;font-weight:900;color:var(--gold)}
+.sub{font-size:11px;color:var(--muted);margin-top:5px}
+.coins{background:#27334d;border:1px solid #43516b;padding:10px 13px;border-radius:16px;color:var(--gold);font-weight:bold}
+.panel{background:linear-gradient(145deg,#202d49,#192239);border:1px solid #34415e;border-radius:25px;padding:19px;margin-bottom:15px;box-shadow:0 14px 35px #0003}
+.hero{padding:24px 20px;background:linear-gradient(135deg,#344c68,#202d49 65%,#473d55);position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;font-size:110px;opacity:.08;left:15px;top:0}
+h1{font-size:25px;margin:0 0 8px}
+p{color:var(--muted);line-height:1.8;margin:5px 0}
+.primary{background:linear-gradient(110deg,#f4c66a,#f6df9e);color:#292b35;font-size:16px;font-weight:900;padding:15px;border-radius:15px;width:100%;margin-top:15px;box-shadow:0 7px 20px #f4c66a25}
+.secondary{background:#303d59;color:white;border:1px solid #455573;padding:12px 15px;border-radius:13px;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}
+.stat{background:#202b43;padding:13px 5px;border-radius:15px;text-align:center;border:1px solid #34415a}
+.stat b{display:block;color:var(--gold);font-size:20px;margin-bottom:5px}
+.stat small{color:var(--muted)}
+.section-title{font-size:17px;font-weight:bold;margin:19px 2px 12px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{background:#202b43;border:1px solid #394965;border-radius:18px;padding:16px 10px;text-align:center;color:white;min-height:120px}
+.mode .emoji{font-size:30px;display:block;margin-bottom:9px}
+.mode b{font-size:14px}
+.mode small{display:block;color:var(--muted);margin-top:7px}
+.progress{height:8px;background:#35415a;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--gold));width:0;transition:.3s}
+.topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin-bottom:13px}
+.question{min-height:175px;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:12px}
+.bigemoji{font-size:57px;letter-spacing:5px}
+.question h2{font-size:22px;line-height:1.7;margin:0}
+.question p{font-size:13px}
+.answer{min-height:54px;border:1px dashed #63728e;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;flex-wrap:wrap;margin:12px 0}
+.letter{background:#344461;color:white;border:1px solid #536784;border-radius:11px;min-width:39px;height:43px;font-size:20px;font-weight:bold;padding:5px}
+.letter.selected{background:#d6ad58;color:#202437;border-color:#f4d58d}
+.bank{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;min-height:52px}
+.actions{display:flex;gap:9px;margin-top:16px}
+.actions button{flex:1}
+.message{text-align:center;min-height:28px;color:var(--mint);font-weight:bold;margin-top:12px}
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.level{height:49px;border-radius:13px;background:#303c56;color:white;font-weight:bold;border:1px solid #465673}
+.level.done{background:#285d56;color:#b8ffe9}
+.level.locked{opacity:.35}
+.hidden{display:none!important}
+.footer{text-align:center;color:#73819b;font-size:11px;padding:20px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#263651;padding:12px 20px;border-radius:14px;display:none;z-index:5;box-shadow:0 5px 25px #0008}
 </style>
 </head>
 <body>
+<div class="app">
 <header>
-<div class="logo">🧠</div>
-<h1>تحدّي العقل</h1>
-<div class="sub">فكّر بذكاء، وتحدَّ قدراتك!</div>
+ <div><div class="logo">✦ تحدّي العقل</div><div class="sub">فكّر، اكتشف، وتجاوز حدودك</div></div>
+ <div class="coins">🪙 <span id="coins">50</span></div>
 </header>
-<main>
-<section id="home">
-<div class="stats">
-<div class="stat"><b id="points">0</b><span>⭐ نقاطك</span></div>
-<div class="stat"><b id="level">1</b><span>🏆 مستواك</span></div>
-<div class="stat"><b>10</b><span>🧩 ألغاز</span></div>
-</div>
-<div class="card">
-<h2>هل أنت مستعد؟</h2>
-<p class="sub">اختبر ذكاءك واجمع النقاط وافتح مستويات جديدة.</p>
-<button class="play" onclick="startGame()">ابدأ التحدي 🚀</button>
-</div>
-<h3>اختر مجال التحدي</h3>
-<div class="grid">
-<button class="cat" onclick="startGame()"><strong>🔢</strong>الرياضيات</button>
-<button class="cat" onclick="startGame()"><strong>🧩</strong>الألغاز</button>
-<button class="cat" onclick="startGame()"><strong>👁️</strong>الملاحظة</button>
-<button class="cat" onclick="startGame()"><strong>💡</strong>المنطق</button>
-</div>
-</section>
 
-<section id="game">
-<div class="top"><span id="stage"></span><span id="score"></span></div>
-<div class="bar"><div id="progress"></div></div>
-<div class="card">
-<div class="sub">🧩 تحدّي العقل</div>
-<div class="question" id="question"></div>
-<div class="answers" id="answers"></div>
-<div id="feedback"></div>
-<div class="actions">
-<button class="small" onclick="hint()">💡 تلميح</button>
-<button class="small" onclick="goHome()">الرئيسية</button>
-</div>
-</div>
-</section>
-
-<section id="result">
-<div class="card" style="text-align:center">
-<div style="font-size:65px">🏆</div>
-<h2>انتهى التحدي!</h2>
-<p id="finalScore"></p>
-<button class="play" onclick="startGame()">العب مجدداً</button>
-<br><br>
-<button class="small" onclick="goHome()">الرئيسية</button>
-</div>
-</section>
-<div style="text-align:center;padding:15px;color:#d8c58b;font-size:14px">تطوير وبرمجة: رابح أبكر</div>
+<main id="home">
+ <section class="panel hero">
+  <h1>عقلك يستحق التحدّي!</h1>
+  <p>رحلة من الألغاز الذكية والكلمات المخفية والتفكير الإبداعي. هل أنت مستعد؟</p>
+  <button class="primary" onclick="startLevel()">ابدأ التحدّي ←</button>
+ </section>
+ <div class="stats">
+  <div class="stat"><b id="done">0</b><small>مراحل مكتملة</small></div>
+  <div class="stat"><b id="points">0</b><small>نقاطك</small></div>
+  <div class="stat"><b id="best">1</b><small>مرحلتك الحالية</small></div>
+ </div>
+ <div class="section-title">اختر أسلوب التحدّي</div>
+ <div class="modes">
+  <button class="mode" onclick="chooseMode('scramble')"><span class="emoji">🔤</span><b>الكلمات المبعثرة</b><small>رتّب الحروف واكتشف الكلمة</small></button>
+  <button class="mode" onclick="chooseMode('visual')"><span class="emoji">🧩</span><b>ألغاز الصور والذكاء</b><small>حلّل الرموز واربط المعاني</small></button>
+  <button class="mode" onclick="chooseMode('grid')"><span class="emoji">🔎</span><b>شبكة الحروف</b><small>اكتشف الكلمات المخفية</small></button>
+  <button class="mode" onclick="showLevels()"><span class="emoji">🏆</span><b>خريطة المراحل</b><small>تابع تقدمك وإنجازاتك</small></button>
+ </div>
+ <div class="section-title">تقدمك في الرحلة</div>
+ <div class="panel"><div class="topline"><span>إنجاز المراحل</span><span id="percent">0%</span></div><div class="progress"><span id="bar"></span></div></div>
+ <button class="secondary" style="width:100%" onclick="daily()">🎁 المكافأة اليومية</button>
 </main>
-<footer>تحدّي العقل © 2026</footer>
+
+<main id="game" class="hidden">
+ <div class="panel">
+  <div class="topline"><button class="secondary" onclick="goHome()">✕ خروج</button><span id="levelTitle">المرحلة 1</span><span id="modeTitle">الكلمات</span></div>
+  <div class="progress"><span id="gameBar"></span></div>
+  <div class="question">
+   <div class="bigemoji" id="visual"></div>
+   <h2 id="prompt"></h2>
+   <p id="hintText"></p>
+  </div>
+  <div class="answer" id="answer">اختر الحروف لتكوين الإجابة</div>
+  <div class="bank" id="bank"></div>
+  <div class="message" id="message"></div>
+  <div class="actions">
+   <button class="secondary" onclick="undo()">↶ تراجع</button>
+   <button class="secondary" onclick="useHint()">💡 تلميح (10)</button>
+   <button class="secondary" onclick="check()">تحقق ✓</button>
+  </div>
+ </div>
+ <button class="secondary" style="width:100%" onclick="goHome()">العودة للرئيسية</button>
+</main>
+
+<main id="levelPage" class="hidden">
+ <div class="panel"><button class="secondary" onclick="goHome()">← رجوع</button><h2>خريطة التحدّي 🏆</h2><p>كل مرحلة تفتح لك الطريق إلى تحدٍّ جديد.</p></div>
+ <div class="panel"><div class="levels" id="levelGrid"></div></div>
+</main>
+<div class="footer">تطوير وبرمجة: رابح أبكر<br>© تحدّي العقل</div>
+</div>
+<div class="toast" id="toast"></div>
+
 <script>
-const puzzles=[
-{q:"ما العدد التالي؟ 2، 4، 8، 16، ؟",a:["24","30","32","36"],c:2,h:"كل عدد ضعف السابق."},
-{q:"أخذت تفاحتين من ثلاث تفاحات، كم تفاحة معك؟",a:["1","2","3","5"],c:1,h:"السؤال عن التفاح الذي أخذته."},
-{q:"ما الشيء الذي كلما أخذت منه كبر؟",a:["البحر","الحفرة","الجبل","الكتاب"],c:1,h:"يوجد في الأرض."},
-{q:"كم شهراً في السنة فيه 28 يوماً؟",a:["1","2","6","12"],c:3,h:"كل الشهور فيها اليوم 28."},
-{q:"أب لديه 4 أبناء، ولكل ابن أخت واحدة. كم عدد أولاده؟",a:["5","8","4","6"],c:0,h:"الأبناء يشتركون في الأخت نفسها."},
-{q:"شيء له أسنان ولا يعض، ما هو؟",a:["الكلب","المشط","التمساح","القطة"],c:1,h:"تستخدمه لترتيب الشعر."},
-{q:"ما العدد المختلف؟ 2، 3، 5، 9، 11",a:["2","3","9","11"],c:2,h:"ابحث عن العدد الذي ليس أولياً."},
-{q:"إذا كان لديك 10 أقلام وأعطيت صديقك 3، كم بقي؟",a:["7","6","8","13"],c:0,h:"اطرح ثلاثة من عشرة."},
-{q:"ما الشيء الذي يسمع بلا أذن ويتكلم بلا لسان؟",a:["الهاتف","الكتاب","الباب","القلم"],c:0,h:"تستخدمه للاتصال."},
-{q:"أم أحمد لديها ثلاثة أبناء: علي وحسن، فما اسم الثالث؟",a:["محمد","أحمد","خالد","سعيد"],c:1,h:"اقرأ بداية السؤال جيداً."}
+const stages=[
+{type:"scramble",word:"مدرسة",clue:"مكان نتعلم فيه ونكتسب المعرفة",emoji:"🏫",hint:"تبدأ بحرف الميم"},
+{type:"visual",word:"شمس",clue:"☀️ + نهار = ؟",emoji:"☀️",hint:"تضيء السماء نهاراً"},
+{type:"grid",word:"قمر",clue:"اكتشف الكلمة من الحروف",emoji:"🌙",hint:"يظهر في السماء ليلاً"},
+{type:"scramble",word:"مفتاح",clue:"شيء نستخدمه لفتح الأبواب",emoji:"🔑",hint:"يبدأ بحرف الميم"},
+{type:"visual",word:"نار",clue:"🔥 + حرارة = ؟",emoji:"🔥",hint:"تحتاج إلى الحذر"},
+{type:"grid",word:"كتاب",clue:"كوّن الكلمة المخفية",emoji:"📚",hint:"نقرأه لنتعلم"},
+{type:"scramble",word:"حديقة",clue:"مكان مليء بالأشجار والزهور",emoji:"🌳",hint:"تبدأ بحرف الحاء"},
+{type:"visual",word:"ساعة",clue:"⌚ + وقت = ؟",emoji:"⌚",hint:"نعرف بها الزمن"},
+{type:"grid",word:"بحر",clue:"اكتشف الكلمة من الحروف",emoji:"🌊",hint:"ماء واسع ومالح"},
+{type:"scramble",word:"طائرة",clue:"وسيلة نقل تطير في السماء",emoji:"✈️",hint:"تبدأ بحرف الطاء"},
+{type:"visual",word:"تفاح",clue:"🍎 + فاكهة = ؟",emoji:"🍎",hint:"فاكهة مشهورة"},
+{type:"grid",word:"نجمة",clue:"اكتشف الكلمة المخفية",emoji:"⭐",hint:"تلمع في السماء"},
+{type:"scramble",word:"حاسوب",clue:"جهاز نستخدمه للعمل والتعلم",emoji:"💻",hint:"يبدأ بحرف الحاء"},
+{type:"visual",word:"مطر",clue:"☁️ + 💧 = ؟",emoji:"🌧️",hint:"ينزل من السحاب"},
+{type:"grid",word:"وردة",clue:"كوّن الكلمة الصحيحة",emoji:"🌹",hint:"زهرة جميلة"},
+{type:"scramble",word:"مكتبة",clue:"مكان توجد فيه الكتب",emoji:"📖",hint:"تبدأ بحرف الميم"},
+{type:"visual",word:"سمكة",clue:"🐟 + ماء = ؟",emoji:"🐟",hint:"تعيش في الماء"},
+{type:"grid",word:"جبل",clue:"اكتشف الكلمة من الحروف",emoji:"⛰️",hint:"مرتفع من الأرض"},
+{type:"scramble",word:"مصباح",clue:"ينير الغرفة في الظلام",emoji:"💡",hint:"يبدأ بحرف الميم"},
+{type:"visual",word:"قلب",clue:"❤️ + نبض = ؟",emoji:"❤️",hint:"يضخ الدم في الجسم"},
+{type:"grid",word:"نخلة",clue:"كوّن الكلمة المخفية",emoji:"🌴",hint:"تعطينا التمر"},
+{type:"scramble",word:"سفينة",clue:"وسيلة نقل تسير في البحر",emoji:"🚢",hint:"تبدأ بحرف السين"},
+{type:"visual",word:"ثلج",clue:"❄️ + برد = ؟",emoji:"❄️",hint:"ماء متجمد"},
+{type:"grid",word:"حصان",clue:"اكتشف الكلمة من الحروف",emoji:"🐎",hint:"حيوان سريع"},
+{type:"scramble",word:"مطرقة",clue:"أداة نستخدمها لدق المسامير",emoji:"🔨",hint:"تبدأ بحرف الميم"},
+{type:"visual",word:"عسل",clue:"🐝 + 🍯 = ؟",emoji:"🍯",hint:"يصنعه النحل"},
+{type:"grid",word:"صقر",clue:"كوّن الكلمة الصحيحة",emoji:"🦅",hint:"طائر جارح"},
+{type:"scramble",word:"نجاح",clue:"ثمرة الاجتهاد والعمل",emoji:"🏆",hint:"عكس الفشل"},
+{type:"visual",word:"كتاب",clue:"📖 + معرفة = ؟",emoji:"📖",hint:"مصدر للعلم"},
+{type:"grid",word:"وطن",clue:"اكتشف الكلمة المخفية",emoji:"🏡",hint:"بلد الإنسان الذي ينتمي إليه"}
 ];
-let index=0,points=Number(localStorage.getItem("brainPoints")||0),answered=false;
-const $=id=>document.getElementById(id);
-function updateStats(){
-$("points").textContent=points;
-$("level").textContent=Math.floor(points/50)+1;
+
+let state=JSON.parse(localStorage.getItem("brainGame")||'{"coins":50,"points":0,"completed":[],"level":1,"daily":""}');
+let current=1,selected=[],letters=[],modeFilter=null;
+
+function save(){localStorage.setItem("brainGame",JSON.stringify(state));updateHome()}
+function normalize(s){return s.replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/\s/g,"")}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function updateHome(){
+ document.getElementById("coins").textContent=state.coins;
+ document.getElementById("points").textContent=state.points;
+ document.getElementById("done").textContent=state.completed.length;
+ document.getElementById("best").textContent=Math.min(30,Math.max(1,state.level));
+ let p=Math.round(state.completed.length/stages.length*100);
+ document.getElementById("percent").textContent=p+"%";
+ document.getElementById("bar").style.width=p+"%";
 }
-function startGame(){
-index=0;
-$("home").style.display="none";
-$("result").style.display="none";
-$("game").style.display="block";
-showQuestion();
+function page(id){["home","game","levelPage"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function goHome(){page("home");save()}
+function startLevel(){current=Math.min(state.level,stages.length);loadStage(current)}
+function chooseMode(t){let n=stages.findIndex((s,i)=>s.type===t&&!state.completed.includes(i+1));if(n<0)n=stages.findIndex(s=>s.type===t);if(n>=0)loadStage(n+1)}
+function showLevels(){
+ let g=document.getElementById("levelGrid");g.innerHTML="";
+ stages.forEach((s,i)=>{let n=i+1,b=document.createElement("button");b.className="level "+(state.completed.includes(n)?"done":n>state.level?"locked":"");b.textContent=state.completed.includes(n)?"✓":n;b.disabled=n>state.level;b.onclick=()=>loadStage(n);g.appendChild(b)});
+ page("levelPage")
 }
-function showQuestion(){
-answered=false;
-let p=puzzles[index];
-$("stage").textContent="المرحلة "+(index+1)+" / "+puzzles.length;
-$("score").textContent="⭐ "+points;
-$("question").textContent=p.q;
-$("feedback").textContent="";
-$("progress").style.width=(index/puzzles.length*100)+"%";
-let box=$("answers");
-box.innerHTML="";
-p.a.forEach((answer,i)=>{
-let b=document.createElement("button");
-b.className="answer";
-b.textContent=answer;
-b.onclick=()=>checkAnswer(i,b);
-box.appendChild(b);
-});
+function loadStage(n){
+ current=n;selected=[];let s=stages[n-1];letters=shuffle([...s.word]);
+ document.getElementById("levelTitle").textContent="المرحلة "+n+" / "+stages.length;
+ document.getElementById("modeTitle").textContent=s.type==="scramble"?"الكلمات المبعثرة":s.type==="visual"?"لغز بصري":"شبكة الحروف";
+ document.getElementById("visual").textContent=s.emoji;
+ document.getElementById("prompt").textContent=s.clue;
+ document.getElementById("hintText").textContent=s.type==="grid"?"اضغط الحروف بالترتيب الصحيح":s.type==="visual"?"حلّل الرموز واكتشف الكلمة":"رتّب الحروف لتكوين الإجابة";
+ document.getElementById("message").textContent="";
+ document.getElementById("gameBar").style.width=(n/stages.length*100)+"%";
+ draw();page("game")
 }
-function checkAnswer(i,b){
-if(answered)return;
-answered=true;
-let p=puzzles[index];
-[...$("answers").children].forEach(x=>x.disabled=true);
-if(i===p.c){
-b.classList.add("correct");
-points+=10;
-$("feedback").textContent="🎉 إجابة صحيحة! +10 نقاط";
-}else{
-b.classList.add("wrong");
-$("answers").children[p.c].classList.add("correct");
-$("feedback").textContent="ليست صحيحة! حاول في اللغز القادم.";
+function draw(){
+ let a=document.getElementById("answer"),b=document.getElementById("bank");a.innerHTML="";b.innerHTML="";
+ if(!selected.length)a.textContent="اختر الحروف لتكوين الإجابة";
+ selected.forEach((x,i)=>{let z=document.createElement("button");z.className="letter selected";z.textContent=x.char;z.onclick=()=>{letters.push(x.char);selected.splice(i,1);draw()};a.appendChild(z)});
+ letters.forEach((x,i)=>{let z=document.createElement("button");z.className="letter";z.textContent=x;z.onclick=()=>{selected.push({char:x,id:i});letters.splice(i,1);draw()};b.appendChild(z)});
 }
-localStorage.setItem("brainPoints",points);
-updateStats();
-$("score").textContent="⭐ "+points;
-let next=document.createElement("button");
-next.className="play";
-next.style.marginTop="15px";
-next.textContent=index===puzzles.length-1?"عرض النتيجة":"اللغز التالي ←";
-next.onclick=()=>{
-index++;
-if(index<puzzles.length)showQuestion();
-else finishGame();
-};
-$("answers").appendChild(next);
+function undo(){if(selected.length){letters.push(selected.pop().char);draw()}}
+function check(){
+ let answer=selected.map(x=>x.char).join(""),target=stages[current-1].word;
+ if(normalize(answer)===normalize(target)){
+  if(!state.completed.includes(current)){state.completed.push(current);state.points+=20;state.coins+=5}
+  state.level=Math.max(state.level,Math.min(stages.length,current+1));
+  save();document.getElementById("message").textContent="🎉 إجابة صحيحة! أحسنت.";
+  document.getElementById("bank").innerHTML="";
+  setTimeout(()=>{if(current<stages.length)loadStage(current+1);else{goHome();toast("لقد أكملت جميع المراحل!")}},1000);
+ }else{document.getElementById("message").textContent="حاول مرة أخرى، فكّر جيداً!"}
 }
-function hint(){
-if(answered)return;
-$("feedback").textContent="💡 "+puzzles[index].h;
+function useHint(){
+ if(state.coins<10){toast("لا توجد عملات كافية");return}
+ state.coins-=10;save();
+ let s=stages[current-1];document.getElementById("message").textContent="💡 "+s.hint;
 }
-function finishGame(){
-$("game").style.display="none";
-$("result").style.display="block";
-$("finalScore").textContent="نتيجتك الحالية: "+points+" نقطة. أحسنت!";
-$("progress").style.width="100%";
+function daily(){
+ let today=new Date().toDateString();
+ if(state.daily===today){toast("استلمت مكافأتك اليومية بالفعل");return}
+ state.daily=today;state.coins+=20;save();toast("🎁 حصلت على 20 عملة!");
 }
-function goHome(){
-$("game").style.display="none";
-$("result").style.display="none";
-$("home").style.display="block";
-updateStats();
-}
-updateStats();
+function toast(t){let e=document.getElementById("toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2200)}
+updateHome();
 </script>
 </body>
 </html>
