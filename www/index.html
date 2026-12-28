@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111020">
+<title>تحدّي العقل</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111020;color:white;font-family:Arial,sans-serif;min-height:100vh}
+header{text-align:center;padding:25px 10px}
+.logo{font-size:55px}
+h1{color:#e9c879;font-size:30px;margin:8px}
+.sub{color:#aaa;font-size:14px}
+main{max-width:520px;margin:auto;padding:12px}
+.stats{display:flex;gap:9px}
+.stat{flex:1;background:#211e35;padding:15px 5px;border-radius:15px;text-align:center}
+.stat b{display:block;color:#e9c879;font-size:23px;margin-bottom:6px}
+.stat span{font-size:12px;color:#aaa}
+.card{background:linear-gradient(140deg,#292440,#1b192e);border:1px solid #493b65;border-radius:20px;padding:20px;margin:16px 0}
+button{font-family:inherit;cursor:pointer}
+.play{width:100%;padding:17px;background:linear-gradient(110deg,#9862e4,#5935a5);border:0;border-radius:14px;color:white;font-size:19px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{background:#211e35;border:1px solid #41365e;border-radius:15px;color:white;padding:20px 5px;font-size:15px}
+.cat strong{display:block;font-size:30px;margin-bottom:8px}
+#game,#result{display:none}
+.top{display:flex;justify-content:space-between;color:#e9c879}
+.bar{height:8px;background:#39314e;border-radius:10px;margin:18px 0}
+#progress{height:100%;background:#c69aef;width:0;border-radius:10px}
+.question{text-align:center;font-size:23px;line-height:1.8;min-height:110px;margin:25px 0}
+.answers{display:grid;gap:11px}
+.answer{background:#302a49;border:1px solid #594b77;color:white;padding:16px;border-radius:13px;font-size:17px}
+.answer:disabled{opacity:1}
+.correct{background:#176b49!important}
+.wrong{background:#792d42!important}
+#feedback{text-align:center;min-height:35px;margin:15px 0;color:#e9c879}
+.small{background:#302a49;color:#e9c879;border:1px solid #594b77;padding:12px 18px;border-radius:12px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+footer{text-align:center;color:#777;font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🧠</div>
+<h1>تحدّي العقل</h1>
+<div class="sub">فكّر بذكاء، وتحدَّ قدراتك!</div>
+</header>
+<main>
+<section id="home">
+<div class="stats">
+<div class="stat"><b id="points">0</b><span>⭐ نقاطك</span></div>
+<div class="stat"><b id="level">1</b><span>🏆 مستواك</span></div>
+<div class="stat"><b>10</b><span>🧩 ألغاز</span></div>
+</div>
+<div class="card">
+<h2>هل أنت مستعد؟</h2>
+<p class="sub">اختبر ذكاءك واجمع النقاط وافتح مستويات جديدة.</p>
+<button class="play" onclick="startGame()">ابدأ التحدي 🚀</button>
+</div>
+<h3>اختر مجال التحدي</h3>
+<div class="grid">
+<button class="cat" onclick="startGame()"><strong>🔢</strong>الرياضيات</button>
+<button class="cat" onclick="startGame()"><strong>🧩</strong>الألغاز</button>
+<button class="cat" onclick="startGame()"><strong>👁️</strong>الملاحظة</button>
+<button class="cat" onclick="startGame()"><strong>💡</strong>المنطق</button>
+</div>
+</section>
+
+<section id="game">
+<div class="top"><span id="stage"></span><span id="score"></span></div>
+<div class="bar"><div id="progress"></div></div>
+<div class="card">
+<div class="sub">🧩 تحدّي العقل</div>
+<div class="question" id="question"></div>
+<div class="answers" id="answers"></div>
+<div id="feedback"></div>
+<div class="actions">
+<button class="small" onclick="hint()">💡 تلميح</button>
+<button class="small" onclick="goHome()">الرئيسية</button>
+</div>
+</div>
+</section>
+
+<section id="result">
+<div class="card" style="text-align:center">
+<div style="font-size:65px">🏆</div>
+<h2>انتهى التحدي!</h2>
+<p id="finalScore"></p>
+<button class="play" onclick="startGame()">العب مجدداً</button>
+<br><br>
+<button class="small" onclick="goHome()">الرئيسية</button>
+</div>
+</section>
+</main>
+<footer>تحدّي العقل © 2026</footer>
+<script>
+const puzzles=[
+{q:"ما العدد التالي؟ 2، 4، 8، 16، ؟",a:["24","30","32","36"],c:2,h:"كل عدد ضعف السابق."},
+{q:"أخذت تفاحتين من ثلاث تفاحات، كم تفاحة معك؟",a:["1","2","3","5"],c:1,h:"السؤال عن التفاح الذي أخذته."},
+{q:"ما الشيء الذي كلما أخذت منه كبر؟",a:["البحر","الحفرة","الجبل","الكتاب"],c:1,h:"يوجد في الأرض."},
+{q:"كم شهراً في السنة فيه 28 يوماً؟",a:["1","2","6","12"],c:3,h:"كل الشهور فيها اليوم 28."},
+{q:"أب لديه 4 أبناء، ولكل ابن أخت واحدة. كم عدد أولاده؟",a:["5","8","4","6"],c:0,h:"الأبناء يشتركون في الأخت نفسها."},
+{q:"شيء له أسنان ولا يعض، ما هو؟",a:["الكلب","المشط","التمساح","القطة"],c:1,h:"تستخدمه لترتيب الشعر."},
+{q:"ما العدد المختلف؟ 2، 3، 5، 9، 11",a:["2","3","9","11"],c:2,h:"ابحث عن العدد الذي ليس أولياً."},
+{q:"إذا كان لديك 10 أقلام وأعطيت صديقك 3، كم بقي؟",a:["7","6","8","13"],c:0,h:"اطرح ثلاثة من عشرة."},
+{q:"ما الشيء الذي يسمع بلا أذن ويتكلم بلا لسان؟",a:["الهاتف","الكتاب","الباب","القلم"],c:0,h:"تستخدمه للاتصال."},
+{q:"أم أحمد لديها ثلاثة أبناء: علي وحسن، فما اسم الثالث؟",a:["محمد","أحمد","خالد","سعيد"],c:1,h:"اقرأ بداية السؤال جيداً."}
+];
+let index=0,points=Number(localStorage.getItem("brainPoints")||0),answered=false;
+const $=id=>document.getElementById(id);
+function updateStats(){
+$("points").textContent=points;
+$("level").textContent=Math.floor(points/50)+1;
+}
+function startGame(){
+index=0;
+$("home").style.display="none";
+$("result").style.display="none";
+$("game").style.display="block";
+showQuestion();
+}
+function showQuestion(){
+answered=false;
+let p=puzzles[index];
+$("stage").textContent="المرحلة "+(index+1)+" / "+puzzles.length;
+$("score").textContent="⭐ "+points;
+$("question").textContent=p.q;
+$("feedback").textContent="";
+$("progress").style.width=(index/puzzles.length*100)+"%";
+let box=$("answers");
+box.innerHTML="";
+p.a.forEach((answer,i)=>{
+let b=document.createElement("button");
+b.className="answer";
+b.textContent=answer;
+b.onclick=()=>checkAnswer(i,b);
+box.appendChild(b);
+});
+}
+function checkAnswer(i,b){
+if(answered)return;
+answered=true;
+let p=puzzles[index];
+[...$("answers").children].forEach(x=>x.disabled=true);
+if(i===p.c){
+b.classList.add("correct");
+points+=10;
+$("feedback").textContent="🎉 إجابة صحيحة! +10 نقاط";
+}else{
+b.classList.add("wrong");
+$("answers").children[p.c].classList.add("correct");
+$("feedback").textContent="ليست صحيحة! حاول في اللغز القادم.";
+}
+localStorage.setItem("brainPoints",points);
+updateStats();
+$("score").textContent="⭐ "+points;
+let next=document.createElement("button");
+next.className="play";
+next.style.marginTop="15px";
+next.textContent=index===puzzles.length-1?"عرض النتيجة":"اللغز التالي ←";
+next.onclick=()=>{
+index++;
+if(index<puzzles.length)showQuestion();
+else finishGame();
+};
+$("answers").appendChild(next);
+}
+function hint(){
+if(answered)return;
+$("feedback").textContent="💡 "+puzzles[index].h;
+}
+function finishGame(){
+$("game").style.display="none";
+$("result").style.display="block";
+$("finalScore").textContent="نتيجتك الحالية: "+points+" نقطة. أحسنت!";
+$("progress").style.width="100%";
+}
+function goHome(){
+$("game").style.display="none";
+$("result").style.display="none";
+$("home").style.display="block";
+updateStats();
+}
+updateStats();
+</script>
+</body>
+</html>
